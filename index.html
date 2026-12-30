@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ایثار بدری | رهنمایی رایگان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<style>
+:root{--glass:rgba(22,24,28,.68);--line:rgba(255,255,255,.13);--text:#eef1f6;--mute:#a7b0bf;--accent:#4cc2ff;--ok:#46d68c;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#08090d;color:var(--text);font-family:Vazirmatn,'Noto Naskh Arabic',Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+html[lang=ar] body{font-family:'Noto Naskh Arabic',Vazirmatn,serif}
+html[lang=en] body{font-family:Inter,system-ui,sans-serif;line-height:1.6}
+body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(110px);opacity:.24;z-index:-1;pointer-events:none}
+body::before{background:#2563eb;top:-25vmax;left:-20vmax}
+body::after{background:#a21caf;bottom:-28vmax;right:-20vmax}
+.glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 22px rgba(76,194,255,.08),inset 0 1px 0 rgba(255,255,255,.06)}
+header{max-width:720px;margin:12px auto;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brand{font-weight:800;margin-inline-end:auto;font-family:Vazirmatn,sans-serif}
+main{max-width:720px;margin:0 auto;padding:0 0 40px}
+header,main>*{width:calc(100% - 24px);margin-inline:auto}
+.card{padding:18px;margin-bottom:14px;transition:opacity .3s}
+h2{font-size:1.1rem;margin-bottom:8px}
+h3{font-size:1rem;margin:14px 0 6px}
+p{color:var(--mute);margin-bottom:10px}
+button,.btn{font:inherit;cursor:pointer;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-decoration:none;display:inline-block;text-align:center}
+button:hover,.btn:hover{border-color:var(--accent)}
+.primary{background:linear-gradient(135deg,#1d8fe0,#6d4be0);border:0;font-weight:700}
+.wide{width:100%}
+.danger{color:var(--bad)}
+input,textarea{font:inherit;width:100%;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+input:focus,textarea:focus{outline:2px solid var(--accent)}
+textarea{min-height:120px;resize:vertical}
+label{display:block;color:var(--mute);font-size:.9rem}
+.badge{direction:ltr;unicode-bidi:isolate;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:3px 12px;text-decoration:none;font-family:Inter,sans-serif;font-size:.9rem}
+.locked{opacity:.45}
+.locked input,.locked .primary,.locked .btn{cursor:not-allowed}
+.alert{display:none;color:var(--bad);background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.45);border-radius:12px;padding:8px 12px;margin-bottom:12px}
+.alert.show{display:block}
+.note{color:var(--ok);min-height:1.6em}
+.overlay{position:fixed;inset:0;background:rgba(3,4,8,.78);display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+.modal{width:100%;max-width:380px;padding:22px;text-align:center}
+.modal button{width:100%;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:rgba(0,0,0,.3);border-radius:12px;padding:10px 4px;font-size:.8rem;color:var(--mute)}
+.stats b{display:block;font-size:1.5rem;color:var(--text)}
+.lesson{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.content{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+.reader{animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="glass">
+  <span class="brand" dir="rtl">ایثار بدری | رهنمایی رایگان</span>
+  <a id="badge" class="badge" target="_blank" rel="noopener">@USERNAME</a>
+  <button id="langBtn" type="button" aria-label="Language">🌐</button>
+  <button id="adminBtn" type="button">⚙️ مدیریت / Admin</button>
+</header>
+
+<main>
+  <div id="pageError" class="alert glass card" role="alert"></div>
+
+  <section id="steps">
+    <div class="glass card" id="step1">
+      <h2><span id="check1">①</span> <span data-t="s1Title"></span></h2>
+      <p data-t="s1Text"></p>
+      <a id="followBtn" class="btn primary wide" target="_blank" rel="noopener" data-t="follow"></a>
+    </div>
+    <div class="glass card locked" id="step2">
+      <h2><span>②</span> <span data-t="s2Title"></span> <span id="lockIcon">🔒</span></h2>
+      <p data-t="s2Text"></p>
+      <div id="alert2" class="alert" role="alert"></div>
+      <p><a id="postBtn" class="btn wide" target="_blank" rel="noopener" data-t="openPost"></a></p>
+      <input id="pasteInput" dir="ltr" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/…/status/…" readonly>
+      <button id="unlockBtn" type="button" class="primary wide" data-t="unlock"></button>
+    </div>
+  </section>
+
+  <section id="reader" class="reader" hidden></section>
+
+  <section id="admin" hidden>
+    <div class="glass card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 data-t="dash"></h2>
+        <button id="closeAdmin" type="button" data-t="close"></button>
+      </div>
+      <h3 data-t="analytics"></h3>
+      <div class="stats">
+        <div><b id="stViews">0</b><span data-t="views"></span></div>
+        <div><b id="stFollows">0</b><span data-t="follows"></span></div>
+        <div><b id="stUnlocks">0</b><span data-t="unlocks"></span></div>
+      </div>
+      <p id="statSource" style="font-size:.8rem;margin-top:8px"></p>
+      <button id="refreshStats" type="button" data-t="refresh"></button>
+    </div>
+    <div class="glass card">
+      <h2 data-t="setup"></h2>
+      <label for="userInput" data-t="userLabel"></label>
+      <input id="userInput" dir="ltr" autocomplete="off" placeholder="isarbadri" maxlength="80">
+      <label for="postInput" data-t="postLabel"></label>
+      <input id="postInput" dir="ltr" autocomplete="off" placeholder="https://x.com/isarbadri/status/1234567890">
+      <h2 data-t="lessons"></h2>
+      <div id="lessonList"></div>
+      <button id="addLesson" type="button" class="wide" data-t="add"></button>
+    </div>
+    <div class="glass card">
+      <div id="saveError" class="alert" role="alert"></div>
+      <button id="saveBtn" type="button" class="primary wide" data-t="save"></button>
+      <p id="saveNote" class="note" role="status"></p>
+      <div id="shareBox" hidden>
+        <input id="linkOut" dir="ltr" readonly>
+        <div class="row">
+          <button id="copyBtn" type="button" data-t="copy"></button>
+          <button id="previewBtn" type="button" data-t="preview"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="langModal" class="overlay">
+  <div class="glass modal">
+    <h2 dir="rtl">ایثار بدری | رهنمایی رایگان</h2>
+    <button type="button" data-lang="fa" lang="fa">فارسی</button>
+    <button type="button" data-lang="ps" lang="ps">پښتو</button>
+    <button type="button" data-lang="ar" lang="ar">العربية</button>
+    <button type="button" data-lang="en" lang="en">English</button>
+  </div>
+</div>
+
+<div id="pinModal" class="overlay" hidden>
+  <div class="glass modal">
+    <h2 data-t="login"></h2>
+    <div id="pinError" class="alert" role="alert"></div>
+    <input id="pinInput" type="password" inputmode="numeric" dir="ltr" autocomplete="off">
+    <button id="pinOk" type="button" class="primary" data-t="enter"></button>
+    <button id="demoBtn" type="button" data-t="demo"></button>
+    <button id="pinCancel" type="button" data-t="close"></button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const PIN = '1234';
+const COUNTER = 'https://abacus.jasoncameron.dev';
+const STORE = 'isar_guide_config';
+
+const KEYS = ['s1Title','s1Text','follow','s2Title','s2Text','openPost','unlock','step1First','badLink','wrongPost','emptyLink','noConfig','brokenLink','noLib','noLessons','unlocked','login','enter','demo','close','wrongPin','pinPh','dash','analytics','views','follows','unlocks','refresh','srcOnline','srcLocal','loading','setup','userLabel','postLabel','lessons','add','lesson','titlePh','textPh','del','save','saved','copy','copied','copyFail','preview','badUser','badPost','needLesson','localFile','confirmDel'];
+const pack = arr => Object.fromEntries(KEYS.map((k, i) => [k, arr[i]]));
+const T = {
+fa: pack(['اول دنبال کنید','برای باز شدن قفل، حساب ما را در X دنبال کنید.','دنبال کردن در X','لینک پست را بچسبانید','به همان پستی در X برگردید که این راهنما را دیدید، «اشتراک‌گذاری» و سپس «کپی لینک» را بزنید و لینک را در کادر زیر بچسبانید.','باز کردن پست','باز کردن قفل','اول مرحلهٔ ۱ را کامل کنید.','این لینک یک پست معتبر X نیست.','این لینک مربوط به پست موردنظر نیست.','لطفاً لینک پست را بچسبانید.','این راهنما هنوز تنظیم نشده است.','این لینک خراب یا ناقص است.','فایل‌های لازم بارگیری نشد. اینترنت را بررسی و صفحه را تازه کنید.','هنوز درسی اضافه نشده است.','قفل باز شد','ورود مدیر','ورود','ورود آزمایشی','بستن','رمز نادرست است.','رمز','داشبورد مدیریت','آمار زنده','بازدید صفحه','کلیک دنبال کردن','تعداد باز شدن','تازه‌سازی آمار','منبع: شمارندهٔ آنلاین','منبع: حافظهٔ همین مرورگر (شمارندهٔ آنلاین در دسترس نیست)','در حال دریافت…','تنظیم حساب و پست','نام کاربری X','لینک دقیق پست هدف','درس‌ها','+ افزودن درس','درس','عنوان درس','متن کامل درس','حذف','ذخیره و ساخت لینک','ذخیره شد.','کپی لینک اشتراک','لینک کپی شد.','کپی نشد؛ لینک را دستی کپی کنید.','پیش‌نمایش بازدیدکننده','نام کاربری معتبر نیست (حروف لاتین، عدد و _ تا ۱۵ نویسه).','لینک پست هدف معتبر نیست.','حداقل یک درس با عنوان و متن لازم است و هیچ درسی نباید ناقص باشد.','ذخیره شد، اما برای اشتراک‌گذاری باید این فایل را روی اینترنت میزبانی کنید.','این درس حذف شود؟']),
+ps: pack(['لومړی مو تعقیب کړئ','د قلف د خلاصولو لپاره زموږ حساب په X کې تعقیب کړئ.','په X کې تعقیب کړئ','د پوسټ لینک ولګوئ','په X کې هماغه پوسټ ته ورشئ چې دا لارښود مو پکې لیدلی و، «شریکول» او بیا «لینک کاپي کول» کېکاږئ او لینک په لاندې خانه کې ولګوئ.','پوسټ پرانیزئ','قلف خلاص کړئ','لومړی لومړی پړاو بشپړ کړئ.','دا د X د پوسټ سم لینک نه دی.','دا لینک د ټاکل شوي پوسټ نه دی.','مهرباني وکړئ د پوسټ لینک ولګوئ.','دا لارښود لا نه دی تنظیم شوی.','دا لینک خراب یا نیمګړی دی.','اړین فایلونه را ښکته نه شول. انټرنېټ وګورئ او پاڼه تازه کړئ.','تر اوسه کوم درس نه دی زیات شوی.','قلف خلاص شو','د مدیر ننوتل','ننوتل','ازمایښتي ننوتل','بندول','پټ نوم ناسم دی.','پټ نوم','د مدیریت ډشبورډ','ژوندۍ شمېرې','د پاڼې لیدنې','د تعقیب کلیکونه','د خلاصېدو شمېر','شمېرې تازه کړئ','سرچینه: آنلاین شمېرونکی','سرچینه: د همدې براوزر حافظه (آنلاین شمېرونکی نشته)','راوړل کېږي…','د حساب او پوسټ تنظیم','د X کارن نوم','د ټاکلي پوسټ دقیق لینک','درسونه','+ درس زیات کړئ','درس','د درس سرلیک','د درس بشپړ متن','ړنګول','ساتل او لینک جوړول','وساتل شو.','د شریکولو لینک کاپي کړئ','لینک کاپي شو.','کاپي نه شو؛ لینک په لاس کاپي کړئ.','د لیدونکي په توګه کتنه','کارن نوم سم نه دی (لاتیني توري، شمېرې او _ تر ۱۵ تورو).','د ټاکلي پوسټ لینک سم نه دی.','لږ تر لږه یو درس له سرلیک او متن سره اړین دی او هیڅ درس باید نیمګړی نه وي.','وساتل شو، خو د شریکولو لپاره دا فایل باید په انټرنېټ کې کوربه کړئ.','دا درس ړنګ شي؟']),
+ar: pack(['تابِعنا أولاً','لفتح القفل، تابِع حسابنا على X.','متابعة على X','الصق رابط المنشور','عُد إلى المنشور نفسه على X الذي وجدت فيه هذا الدليل، واضغط «مشاركة» ثم «نسخ الرابط»، والصقه في الحقل أدناه.','فتح المنشور','فتح القفل','أكمِل الخطوة ١ أولاً.','هذا ليس رابط منشور صالحاً على X.','هذا الرابط لا يخص المنشور المطلوب.','يرجى لصق رابط المنشور.','لم يتم إعداد هذا الدليل بعد.','هذا الرابط تالف أو ناقص.','تعذّر تحميل الملفات اللازمة. تحقق من الإنترنت وحدّث الصفحة.','لا توجد دروس بعد.','تم فتح القفل','دخول المدير','دخول','دخول تجريبي','إغلاق','الرمز غير صحيح.','الرمز','لوحة الإدارة','إحصاءات مباشرة','مشاهدات الصفحة','نقرات المتابعة','مرات الفتح','تحديث الإحصاءات','المصدر: العدّاد على الإنترنت','المصدر: ذاكرة هذا المتصفح (العدّاد غير متاح)','جارٍ التحميل…','إعداد الحساب والمنشور','اسم المستخدم على X','الرابط الدقيق للمنشور المستهدف','الدروس','+ إضافة درس','درس','عنوان الدرس','نص الدرس الكامل','حذف','حفظ وإنشاء الرابط','تم الحفظ.','نسخ رابط المشاركة','تم نسخ الرابط.','تعذّر النسخ؛ انسخ الرابط يدوياً.','معاينة كزائر','اسم المستخدم غير صالح (حروف لاتينية وأرقام و _ حتى ١٥ خانة).','رابط المنشور المستهدف غير صالح.','يلزم درس واحد على الأقل بعنوان ونص، دون أي درس ناقص.','تم الحفظ، لكن للمشاركة يجب استضافة هذا الملف على الإنترنت.','هل تريد حذف هذا الدرس؟']),
+en: pack(['Follow first','Follow our account on X to unlock.','Follow on X','Paste the post link','Go back to the exact X post where you found this guide, tap Share, then "Copy link", and paste it into the box below.','Open the post','Unlock','Please complete Step 1 first.','This is not a valid X post link.','This link is not for the required post.','Please paste the post link.','This guide has not been set up yet.','This link is broken or incomplete.','Required files did not load. Check your connection and refresh.','No lessons have been added yet.','Unlocked','Owner login','Log in','Demo Login','Close','Wrong PIN.','PIN','Admin Dashboard','Live analytics','Page views','Follow clicks','Total unlocks','Refresh stats','Source: online counter','Source: this browser only (online counter unavailable)','Loading…','Account and post setup','X username','Exact target post link','Lessons','+ Add Lesson','Lesson','Lesson title','Full lesson text','Delete','Save and generate link','Saved.','Copy Shareable Link','Link copied.','Copy failed; please copy the link manually.','Preview as Visitor','Invalid username (letters, numbers and _, up to 15 characters).','Invalid target post link.','Add at least one lesson with a title and text, and leave none incomplete.','Saved, but you must host this file online before sharing the link.','Delete this lesson?'])
+};
+
+const $ = id => document.getElementById(id);
+const empty = () => ({u:'', id:'', l:[]});
+let lang = 'fa', cfg = empty(), draft = [], loadError = '';
+let followed = false, unlocked = false, viewCounted = false;
+const t = k => T[lang][k];
+
+/* storage */
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+/* config */
+function clean(o) {
+  if (!o || typeof o !== 'object') return null;
+  return {
+    u: /^[A-Za-z0-9_]{1,15}$/.test(o.u) ? o.u : '',
+    id: /^\d{5,25}$/.test(o.id) ? o.id : '',
+    l: Array.isArray(o.l) ? o.l.filter(x => x && typeof x.t === 'string' && typeof x.c === 'string') : []
+  };
+}
+function loadConfig() {
+  loadError = '';
+  const hash = location.hash;
+  if (hash.startsWith('#g=')) {
+    if (!window.LZString) { loadError = 'noLib'; return empty(); }
+    try {
+      const c = clean(JSON.parse(LZString.decompressFromEncodedURIComponent(hash.slice(3))));
+      if (c && c.u && c.id) return c;
+    } catch {}
+    loadError = 'brokenLink';
+    return empty();
+  }
+  try { return clean(JSON.parse(read(STORE))) || empty(); } catch { return empty(); }
+}
+const ready = () => Boolean(cfg.u && cfg.id);
+
+/* post link parsing */
+function statusId(value) {
+  let s = String(value).trim();
+  if (!s || /\s/.test(s)) return null;
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  try {
+    const url = new URL(s);
+    const host = url.hostname.toLowerCase().replace(/^(www|mobile)\./, '');
+    if (host !== 'x.com' && host !== 'twitter.com') return null;
+    const m = url.pathname.match(/^\/(?:i\/web|i|[A-Za-z0-9_]{1,15})\/status\/(\d{5,25})(?:\/(?:photo|video)\/\d+)?\/?$/);
+    return m ? m[1] : null;
+  } catch { return null; }
+}
+
+/* analytics */
+const ns = () => 'isar-guide-' + (cfg.u ? cfg.u.toLowerCase() : 'default');
+const localKey = n => ns() + ':' + n;
+async function api(path) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 5000);
+  try { return await fetch(COUNTER + path, {signal: ctl.signal, keepalive: true}); }
+  finally { clearTimeout(timer); }
+}
+function hit(name) {
+  write(localKey(name), (Number(read(localKey(name))) || 0) + 1);
+  if (cfg.u) api(`/hit/${ns()}/${name}`).catch(() => {});
+}
+let statsRun = 0;
+async function showStats() {
+  const run = ++statsRun;
+  const items = [['views','stViews'], ['follows','stFollows'], ['unlocks','stUnlocks']];
+  $('statSource').textContent = t('loading');
+  let online = Boolean(cfg.u);
+  const values = await Promise.all(items.map(async ([n]) => {
+    const local = Number(read(localKey(n))) || 0;
+    if (!cfg.u) return local;
+    try {
+      const r = await api(`/get/${ns()}/${n}`);
+      if (r.status === 404) return 0;
+      if (!r.ok) throw 0;
+      const v = Number((await r.json()).value);
+      if (!Number.isFinite(v)) throw 0;
+      return v;
+    } catch { online = false; return local; }
+  }));
+  if (run !== statsRun) return;
+  items.forEach(([, el], i) => $(el).textContent = values[i]);
+  $('statSource').textContent = t(online ? 'srcOnline' : 'srcLocal');
+}
+function countView() {
+  if (!viewCounted && ready()) { viewCounted = true; hit('views'); }
+}
+
+/* rendering */
+function showAlert(id, key) {
+  const el = $(id);
+  el.dataset.key = key || '';
+  el.textContent = key ? t(key) : '';
+  el.classList.toggle('show', Boolean(key));
+}
+function renderVisitor() {
+  const badge = $('badge');
+  badge.textContent = '@' + (cfg.u || 'USERNAME');
+  if (cfg.u) badge.href = 'https://x.com/' + cfg.u; else badge.removeAttribute('href');
+
+  const adminOpen = !$('admin').hidden;
+  showAlert('pageError', adminOpen ? '' : loadError || (ready() ? '' : 'noConfig'));
+  $('steps').hidden = adminOpen || unlocked || !ready();
+  $('reader').hidden = adminOpen || !unlocked;
+
+  if (cfg.u) $('followBtn').href = 'https://x.com/intent/follow?screen_name=' + cfg.u;
+  if (cfg.id) $('postBtn').href = `https://x.com/${cfg.u || 'i'}/status/${cfg.id}`;
+  $('check1').textContent = followed ? '✅' : '①';
+  $('step2').classList.toggle('locked', !followed);
+  $('lockIcon').textContent = followed ? '🔓' : '🔒';
+  $('pasteInput').readOnly = !followed;
+  if (unlocked) renderReader();
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function renderReader() {
+  const box = $('reader');
+  box.replaceChildren(el('h2', 'glass card', '✅ ' + t('unlocked')));
+  if (!cfg.l.length) box.append(el('p', 'glass card', t('noLessons')));
+  cfg.l.forEach(x => {
+    const card = el('article', 'glass card');
+    const h = el('h2', '', x.t), c = el('div', 'content', x.c);
+    h.dir = c.dir = 'auto';
+    card.append(h, c);
+    box.append(card);
+  });
+}
+function renderLessons() {
+  const list = $('lessonList');
+  list.replaceChildren();
+  draft.forEach((x, i) => {
+    const wrap = el('div', 'lesson');
+    const title = el('input'), text = el('textarea'), del = el('button', 'danger', t('del'));
+    title.value = x.t; text.value = x.c;
+    title.placeholder = t('titlePh'); text.placeholder = t('textPh');
+    title.dir = text.dir = 'auto';
+    del.type = 'button';
+    title.oninput = () => { x.t = title.value; markDirty(); };
+    text.oninput = () => { x.c = text.value; markDirty(); };
+    del.onclick = () => {
+      if ((x.t || x.c) && !confirm(t('confirmDel'))) return;
+      draft.splice(i, 1); renderLessons(); markDirty();
+    };
+    wrap.append(el('label', '', `${t('lesson')} ${(i + 1).toLocaleString(lang)}`), title, text, del);
+    list.append(wrap);
+  });
+}
+function setLang(code) {
+  lang = code;
+  const root = document.documentElement;
+  root.lang = code;
+  root.dir = code === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('.alert.show').forEach(e => e.textContent = t(e.dataset.key));
+  $('pinInput').placeholder = t('pinPh');
+  $('saveNote').textContent = '';
+  renderVisitor();
+  renderLessons();
+  if (!$('admin').hidden) showStats();
+}
+
+/* visitor flow */
+function follow() {
+  hit('follows');
+  followed = true;
+  showAlert('alert2', '');
+  renderVisitor();
+}
+$('followBtn').addEventListener('click', follow);
+$('followBtn').addEventListener('auxclick', e => { if (e.button === 1) follow(); });
+
+['click', 'auxclick', 'keydown'].forEach(type => $('step2').addEventListener(type, e => {
+  if (followed || e.key === 'Tab' || e.key === 'Shift') return;
+  e.preventDefault(); e.stopPropagation();
+  showAlert('alert2', 'step1First');
+}, true));
+
+function unlock() {
+  if (unlocked) return;
+  if (!followed) return showAlert('alert2', 'step1First');
+  const value = $('pasteInput').value.trim();
+  if (!value) return showAlert('alert2', 'emptyLink');
+  const id = statusId(value);
+  if (!id) return showAlert('alert2', 'badLink');
+  if (id !== cfg.id) return showAlert('alert2', 'wrongPost');
+  showAlert('alert2', '');
+  unlocked = true;
+  hit('unlocks');
+  renderVisitor();
+  scrollTo({top: 0, behavior: 'smooth'});
+}
+$('unlockBtn').onclick = unlock;
+$('pasteInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+/* admin */
+function openPin() {
+  if (!$('admin').hidden) return;
+  $('pinInput').value = '';
+  showAlert('pinError', '');
+  $('pinModal').hidden = false;
+  $('pinInput').focus();
+}
+function openAdmin() {
+  $('pinModal').hidden = true;
+  $('admin').hidden = false;
+  $('userInput').value = cfg.u;
+  $('postInput').value = cfg.id ? `https://x.com/${cfg.u || 'i'}/status/${cfg.id}` : '';
+  draft = cfg.l.map(x => ({...x}));
+  markDirty();
+  showAlert('saveError', '');
+  renderLessons();
+  renderVisitor();
+  showStats();
+}
+function closeAdmin() { $('admin').hidden = true; renderVisitor(); }
+function markDirty() { $('shareBox').hidden = true; $('saveNote').textContent = ''; }
+const checkPin = () => $('pinInput').value === PIN ? openAdmin() : showAlert('pinError', 'wrongPin');
+
+function save() {
+  markDirty();
+  showAlert('saveError', '');
+  if (!window.LZString) return showAlert('saveError', 'noLib');
+  const u = $('userInput').value.trim().replace(/^(https?:\/\/)?(www\.)?(x|twitter)\.com\//i, '').replace(/^@/, '').replace(/\/+$/, '');
+  if (!/^[A-Za-z0-9_]{1,15}$/.test(u)) return showAlert('saveError', 'badUser');
+  const id = statusId($('postInput').value);
+  if (!id) return showAlert('saveError', 'badPost');
+  const l = draft.map(x => ({t: x.t.trim(), c: x.c.trim()}));
+  if (!l.length || l.some(x => !x.t || !x.c)) return showAlert('saveError', 'needLesson');
+
+  cfg = {u, id, l};
+  loadError = '';
+  $('userInput').value = u;
+  write(STORE, JSON.stringify(cfg));
+  const hash = '#g=' + LZString.compressToEncodedURIComponent(JSON.stringify(cfg));
+  history.replaceState(null, '', hash);
+  $('linkOut').value = location.href.split('#')[0] + hash;
+  $('shareBox').hidden = false;
+  $('saveNote').textContent = t(location.protocol === 'file:' ? 'localFile' : 'saved');
+  renderVisitor();
+  showStats();
+}
+async function copyLink() {
+  const input = $('linkOut');
+  let ok = false;
+  try { await navigator.clipboard.writeText(input.value); ok = true; }
+  catch {
+    input.select();
+    try { ok = document.execCommand('copy'); } catch {}
+  }
+  $('saveNote').textContent = t(ok ? 'copied' : 'copyFail');
+}
+function resetVisitor() {
+  followed = unlocked = false;
+  $('pasteInput').value = '';
+  showAlert('alert2', '');
+  $('reader').replaceChildren();
+}
+
+$('adminBtn').onclick = openPin;
+$('pinOk').onclick = checkPin;
+$('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkPin(); });
+$('demoBtn').onclick = openAdmin;
+$('pinCancel').onclick = () => $('pinModal').hidden = true;
+$('closeAdmin').onclick = closeAdmin;
+$('refreshStats').onclick = showStats;
+$('userInput').oninput = $('postInput').oninput = markDirty;
+$('addLesson').onclick = () => {
+  draft.push({t:'', c:''});
+  markDirty(); renderLessons();
+  $('lessonList').lastElementChild.querySelector('input').focus();
+};
+$('saveBtn').onclick = save;
+$('copyBtn').onclick = copyLink;
+$('previewBtn').onclick = () => { resetVisitor(); closeAdmin(); countView(); scrollTo(0, 0); };
+$('langBtn').onclick = () => $('langModal').hidden = false;
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  setLang(b.dataset.lang);
+  $('langModal').hidden = true;
+});
+addEventListener('hashchange', () => {
+  cfg = loadConfig();
+  resetVisitor();
+  $('admin').hidden = true;
+  renderVisitor();
+  countView();
+});
+
+cfg = loadConfig();
+setLang('fa');
+countView();
+})();
+</script>
+</body>
+</html>
