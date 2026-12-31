@@ -6,32 +6,35 @@
 <title>ایثار بدری | رهنمایی رایگان</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Vazirmatn:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--text:#f2f5ff;--mute:#b3bdd6;--line:rgba(255,255,255,.18);--glass:rgba(255,255,255,.06)}
+:root{color-scheme:light;--text:#141413;--line:rgba(20,20,19,.14);--glass:rgba(255,255,255,.6)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#0a1024;color:var(--text);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+body{min-height:100vh;background:#faf9f5;color:var(--text);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
 :lang(ps){font-family:'Noto Sans Arabic',Tahoma,sans-serif}
 :lang(ar){font-family:'Noto Naskh Arabic',serif}
 :lang(en){font-family:Inter,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#2563eb66,transparent 55%),radial-gradient(circle at 95% 90%,#7c3aed66,transparent 55%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#d9775755,transparent 55%),radial-gradient(circle at 95% 90%,#e8e6dc,transparent 60%)}
 main{max-width:640px;margin:auto;padding:14px}
-h1{font-size:1.4rem;font-weight:800;margin:14px 0 4px}
+h1{user-select:none;touch-action:manipulation;font-size:1.4rem;font-weight:800;margin:14px 0 4px}
 h2{font-size:1.05rem}
 .top{display:flex;gap:4px}
 .top button{flex:1 1 auto;min-width:0;padding:8px 4px;font-size:.9rem;white-space:nowrap}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #ffffff14}
-.text{white-space:pre-wrap;overflow-wrap:anywhere;background:#050a1a99;border-radius:12px;padding:12px;margin:10px 0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 20px #14141310}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0eee6;border-radius:12px;padding:12px;margin:10px 0}
 button,.btn,input{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--glass)}
 button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
-.main{background:linear-gradient(135deg,#2477f2,#7c3aed);border:0;font-weight:700}
+.main{background:#d97757;color:#141413;border:0;font-weight:700}
 .wide{display:block;width:100%;margin-top:10px}
-input{width:100%;margin-top:10px;background:#050a1a99}
+input{width:100%;margin-top:10px;background:#fff}
 .off{opacity:.45}
-.msg{color:#ffb4b4;min-height:1.6em}
-.ok{color:#5ee6a8}
-a{color:#8ec5ff}
-dialog{margin:auto;width:min(90vw,340px);color:var(--text);background:#141d3d;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
-dialog::backdrop{background:#000a}
+.msg{color:#a3321f;min-height:1.6em}
+.how{white-space:pre-line}
+a{color:#a4492b}
+dialog{margin:auto;width:min(90vw,340px);color:var(--text);background:#faf9f5;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+dialog::backdrop{background:#14141399}
 [hidden]{display:none!important}
+section.ad,.ad section{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.ad textarea,.ad input{width:100%;margin-top:8px;font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.ad textarea{min-height:120px}
 </style>
 </head>
 <body>
@@ -42,7 +45,7 @@ dialog::backdrop{background:#000a}
 </div>
 <h1 dir="rtl" lang="fa">ایثار بدری | رهنمایی رایگان</h1>
 <a id="badge" dir="ltr" target="_blank" rel="noopener"></a>
-<div id="free"></div>
+<section class="card how" id="how"></section>
 <div id="gate">
 <section class="card">
 <h2 id="h1"></h2>
@@ -50,8 +53,8 @@ dialog::backdrop{background:#000a}
 </section>
 <section class="card" id="step2">
 <h2 id="h2"></h2>
+<a id="open" class="btn main wide" target="_blank" rel="noopener"></a>
 <p id="help"></p>
-<a id="open" class="btn wide" target="_blank" rel="noopener"></a>
 <input id="paste" dir="ltr" type="url" placeholder="https://x.com/…/status/…">
 <button id="unlock" class="main wide"></button>
 <p id="msg" class="msg" role="alert"></p>
@@ -59,6 +62,23 @@ dialog::backdrop{background:#000a}
 </div>
 <div id="list"></div>
 <button id="share" class="wide"></button>
+</main>
+<main id="admin" class="ad" hidden>
+<h2>مدیریت</h2>
+<label>کلید گیت‌هاب (فقط بار اول)<input id="token" type="password" dir="ltr" autocomplete="off"></label>
+<label>نام کاربری X<input id="user" dir="ltr"></label>
+<label>لینک پست هدف<input id="post" dir="ltr"></label>
+<p>همهٔ متن‌ها بعد از دنبال کردن و چسباندن لینک باز می‌شوند.</p>
+<div id="items"></div>
+<button id="add" class="wide">+ افزودن</button>
+<button id="pub" class="main wide">ذخیره و انتشار</button>
+<p id="note" role="status"></p>
+<div id="done" hidden>
+<input id="site" dir="ltr" readonly>
+<button id="copysite" class="wide">کپی لینک سایت</button>
+<a id="tweet" class="btn main wide" target="_blank" rel="noopener">انتشار در X</a>
+</div>
+<a class="btn wide" href="./">دیدن صفحهٔ مخاطب</a>
 </main>
 <dialog id="ask"><p id="q"></p><a id="yes" class="btn main wide" target="_blank" rel="noopener"></a><button id="no" class="wide"></button></dialog>
 
@@ -71,6 +91,10 @@ ps:['۱. زموږ حساب تعقیب کړئ','په X کې تعقیب کړئ','�
 ar:['١. تابِع حسابنا','متابعة على X','٢. الصق رابط المنشور','عُد إلى المنشور، اضغط «مشاركة» ثم «نسخ الرابط» والصقه هنا.','فتح المنشور','فتح القفل','هل تريد متابعة هذا الحساب؟','نعم','لا','أكمِل الخطوة ١ أولاً.','هذا ليس رابط المنشور المطلوب.','نسخ','تم النسخ','أرسِل إلى صديق','✅ تم فتح القفل','نموذج مجاني','لم يتم إعداد هذه الصفحة بعد.'],
 en:['1. Follow our account','Follow on X','2. Paste the post link','Go back to the post, tap Share, then "Copy link", and paste it here.','Open the post','Unlock','Do you want to follow this account?','Yes','No','Please do step 1 first.','This is not the link to the required post.','Copy','Copied','Send to a friend','✅ Unlocked','Free sample','This page is not set up yet.']
 };
+[T.fa[3], T.fa[4], T.fa[17]] = ["روی «رفتن به پست» بزنید. زیر پست، دکمهٔ «اشتراک‌گذاری» و بعد «کپی لینک» را بزنید. به همین صفحه برگردید، لینک را در کادر بچسبانید و «باز کردن قفل» را بزنید.", "رفتن به پست", "برای باز شدن همهٔ مطالب:\n۱. حساب ما را در X دنبال کنید.\n۲. لینک پست را کپی کنید و اینجا بچسبانید."];
+[T.ps[3], T.ps[4], T.ps[17]] = ["«پوسټ ته ورشئ» کېکاږئ. د پوسټ لاندې «شریکول» او بیا «لینک کاپي کول» کېکاږئ. دې پاڼې ته راستانه شئ، لینک په کادر کې ولګوئ او «قلف خلاص کړئ» کېکاږئ.", "پوسټ ته ورشئ", "د ټولو مطالبو د خلاصولو لپاره:\n۱. زموږ حساب په X کې تعقیب کړئ.\n۲. د پوسټ لینک کاپي او دلته یې ولګوئ."];
+[T.ar[3], T.ar[4], T.ar[17]] = ["اضغط «الذهاب إلى المنشور»، ثم أسفل المنشور اضغط «مشاركة» ثم «نسخ الرابط». عُد إلى هذه الصفحة والصق الرابط في الخانة واضغط «فتح القفل».", "الذهاب إلى المنشور", "لفتح كل المحتوى:\n١. تابِع حسابنا على X.\n٢. انسخ رابط المنشور والصقه هنا."];
+[T.en[3], T.en[4], T.en[17]] = ["Tap \"Go to the post\". Under the post, tap Share, then \"Copy link\". Come back to this page, paste the link in the box and tap \"Unlock\".", "Go to the post", "To open all the content:\n1. Follow our account on X.\n2. Copy the post link and paste it here."];
 const $ = id => document.getElementById(id);
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -93,12 +117,11 @@ async function copy(text, button) {
   try { await navigator.clipboard.writeText(text); button.textContent = T[lang][12]; }
   catch { prompt('', text); }
 }
-function card(item, open, sample) {
+function card(item, open) {
   const c = document.createElement('article'), h = document.createElement('h2');
   c.className = 'card';
   h.dir = 'auto';
   h.textContent = (open ? '' : '🔒 ') + item.t;
-  if (sample) { const s = document.createElement('p'); s.className = 'ok'; s.textContent = T[lang][15]; c.append(s); }
   c.append(h);
   if (open) {
     const p = document.createElement('div'), b = document.createElement('button');
@@ -113,7 +136,7 @@ function render() {
   const s = T[lang], ready = D.user && D.post, open = state === 2;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
-  [['h1',0],['follow',1],['h2',2],['help',3],['open',4],['unlock',5],['q',6],['yes',7],['no',8],['share',13]].forEach(([id, i]) => $(id).textContent = s[i]);
+  [['h1',0],['follow',1],['h2',2],['help',3],['open',4],['unlock',5],['how',17],['q',6],['yes',7],['no',8],['share',13]].forEach(([id, i]) => $(id).textContent = s[i]);
   if (state) $('h1').textContent = '✅ ' + s[0];
   if (open) $('h1').textContent = s[14];
   $('msg').textContent = ready ? '' : s[16];
@@ -121,15 +144,15 @@ function render() {
   if (D.user) {
     $('badge').href = 'https://x.com/' + D.user;
     $('yes').href = 'https://x.com/intent/follow?screen_name=' + D.user;
-    $('open').href = 'https://x.com/' + D.user + '/status/' + D.post;
+    $('open').href = 'https://x.com/' + D.user + (D.post ? '/status/' + D.post : '');
   }
   $('follow').hidden = open;
   $('follow').disabled = !ready;
   $('step2').hidden = open;
   $('step2').classList.toggle('off', !state);
   $('mute').textContent = muted ? '🔇' : '🔊';
-  $('free').replaceChildren(...D.items.slice(0, 1).map(x => card(x, true, !open)));
-  $('list').replaceChildren(...D.items.slice(1).map(x => card(x, open)));
+  $('how').hidden = open;
+  $('list').replaceChildren(...D.items.map(x => card(x, open)));
 }
 document.addEventListener('click', e => { if (e.target.closest('button,.btn')) click(); });
 document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; set('ib_lang', lang); render(); });
@@ -140,8 +163,8 @@ $('yes').onclick = () => { if (!state) { state = 1; set(key, 1); } $('ask').clos
 $('unlock').onclick = () => {
   if (!D.post) return;
   if (!state) return $('msg').textContent = T[lang][9];
-  const m = $('paste').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:i\/web|\w+)\/status\/(\d+)(?:[\/?#]\S*)?$/i);
-  if (!m || m[1] !== D.post) return $('msg').textContent = T[lang][10];
+  const m = $('paste').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(i\/web|\w+)\/status\/(\d+)(?:[\/?#]\S*)?$/i);
+  if (!m || (D.post ? m[2] !== D.post : m[1].toLowerCase() !== D.user.toLowerCase())) return $('msg').textContent = T[lang][10];
   state = 2; set(key, 2); render(); scrollTo(0, 0);
 };
 $('share').onclick = () => {
@@ -149,7 +172,81 @@ $('share').onclick = () => {
   if (navigator.share) navigator.share({title: document.title, url}).catch(() => {});
   else copy(url, $('share'));
 };
-render();
+const API = 'https://api.github.com/repos/isarbadri/guide/contents/index.html';
+const RE = /(<script id="data" type="application\/json">)([\s\S]*?)(<\/script>)/;
+let d = {user:'', post:'', items:[]};
+const note = t => $('note').textContent = t;
+const keep = () => { set('ib_draft', JSON.stringify(d)); $('done').hidden = true; };
+async function gh(options = {}) {
+  const t = $('token').value.trim();
+  const r = await fetch(API + (options.method ? '' : '?t=' + Date.now()), {...options, cache:'no-store',
+    headers:{Accept:'application/vnd.github+json', ...(t && {Authorization:'Bearer ' + t})}});
+  if (!r.ok) throw r.status;
+  return r.json();
+}
+const decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const encode = s => { let b = ''; new TextEncoder().encode(s).forEach(x => b += String.fromCharCode(x)); return btoa(b); };
+function draw() {
+  $('user').value = d.user;
+  $('post').value = d.link || (d.post ? 'https://x.com/' + d.user + '/status/' + d.post : '');
+  $('items').replaceChildren(...d.items.map((x, i) => {
+    const s = document.createElement('section'), a = document.createElement('input'),
+      c = document.createElement('textarea'), del = document.createElement('button');
+    a.value = x.t; a.placeholder = 'عنوان'; a.dir = c.dir = 'auto';
+    c.value = x.c; c.placeholder = 'متن';
+    a.oninput = () => { x.t = a.value; keep(); };
+    c.oninput = () => { x.c = c.value; keep(); };
+    del.textContent = 'حذف'; del.className = 'wide';
+    del.onclick = () => { if (del.dataset.sure) { d.items.splice(i, 1); keep(); draw(); } else { del.dataset.sure = 1; del.textContent = 'برای حذف دوباره بزنید'; } };
+    s.append(a, c, del);
+    return s;
+  }));
+}
+async function admin() {
+  document.querySelector('main').hidden = true;
+  $('admin').hidden = false;
+  document.documentElement.lang = 'fa'; document.documentElement.dir = 'rtl';
+  $('token').value = get('ib_token') || '';
+  d = D;
+  try { d = JSON.parse(decode((await gh()).content).match(RE)[2]); } catch {}
+  try { d = JSON.parse(get('ib_draft')) || d; } catch {}
+  draw();
+  $('user').oninput = () => { d.user = $('user').value.trim().replace(/^.*(?:x|twitter)\.com\//i, '').replace(/^@/, '').split(/[\/?]/)[0]; keep(); };
+  $('post').oninput = () => { d.link = $('post').value.trim(); d.post = (d.link.match(/status\/(\d+)/) || [])[1] || ''; keep(); };
+  $('token').oninput = () => set('ib_token', $('token').value.trim());
+  $('add').onclick = () => { d.items.push({t:'', c:''}); keep(); draw(); };
+  $('pub').onclick = publish;
+  $('copysite').onclick = () => copy($('site').value, $('copysite'));
+}
+async function publish() {
+  if (!$('token').value.trim()) return note('کلید گیت‌هاب را بچسبانید.');
+  if (!/^\w{1,15}$/.test(d.user)) return note('نام کاربری درست نیست.');
+  if (!d.post) return note('لینک پست هدف را درست وارد کنید.');
+  const items = d.items.filter(x => x.t.trim() || x.c.trim());
+  if (!items.length || items.some(x => !x.t.trim() || !x.c.trim())) return note('هر مورد باید هم عنوان و هم متن داشته باشد.');
+  $('pub').disabled = true; note('در حال انتشار…');
+  try {
+    const f = await gh(), data = JSON.stringify({user:d.user, post:d.post, items}).replace(/</g, '\\u003c');
+    const code = decode(f.content).replace(RE, (m, a, b, c) => a + data + c);
+    await gh({method:'PUT', body:JSON.stringify({message:'update content', content:encode(code), sha:f.sha})});
+    try { localStorage.removeItem('ib_draft'); } catch {}
+    const url = location.href.split('#')[0];
+    $('site').value = url;
+    $('tweet').href = 'https://x.com/intent/post?text=' + encodeURIComponent(items[0].t) + '&url=' + encodeURIComponent(url);
+    $('done').hidden = false;
+    note('✅ ذخیره شد. چند دقیقه بعد در سایت دیده می‌شود.');
+  } catch (e) {
+    note(e === 401 ? 'کلید نادرست یا منقضی است.' : e === 403 || e === 404 ? 'کلید اجازهٔ نوشتن در مخزن guide را ندارد.' : 'انتشار نشد. دوباره بزنید.');
+  }
+  $('pub').disabled = false;
+}
+let taps = 0, tapTimer;
+document.querySelector('main h1').onclick = () => {
+  clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 2000);
+  if (++taps === 10) location.hash = 'admin';
+};
+addEventListener('hashchange', () => location.reload());
+if (location.hash === '#admin') admin(); else render();
 </script>
 </body>
 </html>
