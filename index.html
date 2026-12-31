@@ -105,7 +105,9 @@ const get = k => { try { return localStorage.getItem(k); } catch { return null; 
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const key = 'ib_' + D.user + '_' + D.post;
 let lang = T[get('ib_lang')] ? get('ib_lang') : 'fa';
-let state = +get(key) || 0; /* 1 = follow, 2 = unlocked */
+let state = 0; try { state = +sessionStorage.getItem(key) || 0; } catch {}
+const keepState = v => { try { sessionStorage.setItem(key, v); } catch {} };
+ /* 1 = follow, 2 = unlocked */
 let muted = get('ib_mute') === '1', audio;
 
 function click() {
@@ -165,13 +167,13 @@ $('globe').onclick = () => $('lang').hidden = false;
 $('mute').onclick = () => { muted = !muted; set('ib_mute', muted ? '1' : '0'); render(); };
 $('follow').onclick = () => $('ask').showModal();
 $('no').onclick = () => $('ask').close();
-$('yes').onclick = () => { if (!state) { state = 1; set(key, 1); } $('ask').close(); render(); };
+$('yes').onclick = () => { if (!state) { state = 1; keepState(1); } $('ask').close(); render(); };
 $('unlock').onclick = () => {
   if (!D.post) return;
   if (!state) return $('msg').textContent = T[lang][9];
   const m = $('paste').value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(i\/web|\w+)\/status\/(\d+)(?:[\/?#]\S*)?$/i);
   if (!m || (D.post ? m[2] !== D.post : m[1].toLowerCase() !== D.user.toLowerCase())) return $('msg').textContent = T[lang][10];
-  state = 2; set(key, 2); render(); scrollTo(0, 0);
+  state = 2; keepState(2); render(); scrollTo(0, 0);
 };
 $('share').onclick = () => {
   const url = location.href.split('#')[0];
