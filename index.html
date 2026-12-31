@@ -6,43 +6,44 @@
 <title>ایثار بدری | رهنمایی رایگان</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Vazirmatn:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--text:#141413;--line:rgba(20,20,19,.14);--glass:rgba(255,255,255,.6)}
+:root{color-scheme:dark;--text:#fff;--line:rgba(255,255,255,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#faf9f5;color:var(--text);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+body{min-height:100vh;background:#2a030d;color:var(--text);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
 :lang(ps){font-family:'Noto Sans Arabic',Tahoma,sans-serif}
 :lang(ar){font-family:'Noto Naskh Arabic',serif}
 :lang(en){font-family:Inter,system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 0,#d9775755,transparent 55%),radial-gradient(circle at 95% 90%,#e8e6dc,transparent 60%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 100%,#ee0039 0 34%,transparent 34.5%),radial-gradient(circle at 95% 0,#c1002f 0 28%,transparent 28.5%),radial-gradient(circle at 20% 5%,#0d0003 0 30%,transparent 30.5%),linear-gradient(160deg,#54091b,#2a030d 55%,#8a0424)}
 main{max-width:640px;margin:auto;padding:14px}
-h1{user-select:none;touch-action:manipulation;font-size:1.4rem;font-weight:800;margin:14px 0 4px}
+h1{user-select:none;touch-action:manipulation;font-size:1.45rem;font-weight:800;margin:14px 0 4px}
 h2{font-size:1.05rem}
-.top{display:flex;gap:4px}
-.top button{flex:1 1 auto;min-width:0;padding:8px 4px;font-size:.9rem;white-space:nowrap}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 20px #14141310}
-.text{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0eee6;border-radius:12px;padding:12px;margin:10px 0}
-button,.btn,input{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--glass)}
-button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
-.main{background:#d97757;color:#141413;border:0;font-weight:700}
-.wide{display:block;width:100%;margin-top:10px}
-input{width:100%;margin-top:10px;background:#fff}
-.off{opacity:.45}
-.msg{color:#a3321f;min-height:1.6em}
+a{color:#fff}
+.top{display:flex;gap:8px;justify-content:flex-end}
+.card,.ad section{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #ffffff40,0 12px 30px #0006}
 .how{white-space:pre-line}
-a{color:#a4492b}
-dialog{margin:auto;width:min(90vw,340px);color:var(--text);background:#faf9f5;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
-dialog::backdrop{background:#14141399}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:#1a000888;border-radius:14px;padding:12px;margin:10px 0}
+button,.btn,input,textarea{font:inherit;color:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.1)}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.main{background:#fff;color:#a30028;border:0;font-weight:800}
+.wide{display:block;width:100%;margin-top:10px}
+input,textarea{width:100%;margin-top:10px;background:#1a000888}
+textarea{min-height:120px}
+.off{opacity:.5}
+.msg{color:#ffd5dd;font-weight:700;min-height:1.6em}
+dialog{margin:auto;width:min(90vw,340px);color:#fff;background:#54091b;border:1px solid var(--line);border-radius:24px;padding:22px;text-align:center}
+dialog::backdrop{background:#000b}
+#lang{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#2a030d99;overflow:auto;text-align:center}
+#lang .card{width:min(100%,360px);margin:auto}
 [hidden]{display:none!important}
-section.ad,.ad section{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
-.ad textarea,.ad input{width:100%;margin-top:8px;font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
-.ad textarea{min-height:120px}
 </style>
 </head>
 <body>
+<div id="lang" hidden><div class="card">
+<h2 dir="rtl" lang="fa">ایثار بدری | رهنمایی رایگان</h2>
+<p dir="auto">زبان را انتخاب کنید<br>ژبه وټاکئ<br>اختر اللغة<br><span lang="en">Choose your language</span></p>
+<button data-l="fa" class="main wide" lang="fa">فارسی</button><button data-l="ps" class="main wide" lang="ps">پښتو</button><button data-l="ar" class="main wide" lang="ar">العربية</button><button data-l="en" class="main wide" lang="en">English</button>
+</div></div>
 <main>
-<div class="top">
-<button data-l="fa">فارسی</button><button data-l="ps" lang="ps">پښتو</button><button data-l="ar" lang="ar">العربية</button><button data-l="en" lang="en">English</button>
-<button id="mute" aria-label="sound">🔊</button>
-</div>
+<div class="top"><button id="globe" aria-label="language">🌐</button><button id="mute" aria-label="sound">🔊</button></div>
 <h1 dir="rtl" lang="fa">ایثار بدری | رهنمایی رایگان</h1>
 <a id="badge" dir="ltr" target="_blank" rel="noopener"></a>
 <section class="card how" id="how"></section>
@@ -95,6 +96,10 @@ en:['1. Follow our account','Follow on X','2. Paste the post link','Go back to t
 [T.ps[3], T.ps[4], T.ps[17]] = ["«پوسټ ته ورشئ» کېکاږئ. د پوسټ لاندې «شریکول» او بیا «لینک کاپي کول» کېکاږئ. دې پاڼې ته راستانه شئ، لینک په کادر کې ولګوئ او «قلف خلاص کړئ» کېکاږئ.", "پوسټ ته ورشئ", "د ټولو مطالبو د خلاصولو لپاره:\n۱. زموږ حساب په X کې تعقیب کړئ.\n۲. د پوسټ لینک کاپي او دلته یې ولګوئ."];
 [T.ar[3], T.ar[4], T.ar[17]] = ["اضغط «الذهاب إلى المنشور»، ثم أسفل المنشور اضغط «مشاركة» ثم «نسخ الرابط». عُد إلى هذه الصفحة والصق الرابط في الخانة واضغط «فتح القفل».", "الذهاب إلى المنشور", "لفتح كل المحتوى:\n١. تابِع حسابنا على X.\n٢. انسخ رابط المنشور والصقه هنا."];
 [T.en[3], T.en[4], T.en[17]] = ["Tap \"Go to the post\". Under the post, tap Share, then \"Copy link\". Come back to this page, paste the link in the box and tap \"Unlock\".", "Go to the post", "To open all the content:\n1. Follow our account on X.\n2. Copy the post link and paste it here."];
+T.fa[3] = "روی «رفتن به پست» بزنید. لینکِ همان پستی را کپی کنید که این معلومات (لینک این صفحه) را در آن دیدید: «اشتراک‌گذاری» ← «کپی لینک». سپس برگردید، در کادر بچسبانید و «باز کردن قفل» را بزنید."; T.fa[10] = "این لینک درست نیست. لینکِ همان پستی را بچسبانید که این صفحه را در آن دیدید.";
+T.ps[3] = "«پوسټ ته ورشئ» کېکاږئ. د هماغه پوسټ لینک کاپي کړئ چې دا معلومات (د دې پاڼې لینک) مو پکې ولیدل: «شریکول» ← «لینک کاپي کول». بیا راستانه شئ، په کادر کې یې ولګوئ او «قلف خلاص کړئ» کېکاږئ."; T.ps[10] = "دا لینک سم نه دی. د هماغه پوسټ لینک ولګوئ چې دا پاڼه مو پکې ولیده.";
+T.ar[3] = "اضغط «الذهاب إلى المنشور». انسخ رابط المنشور نفسه الذي رأيت فيه هذه المعلومات (رابط هذه الصفحة): «مشاركة» ← «نسخ الرابط». ثم عُد والصقه في الخانة واضغط «فتح القفل»."; T.ar[10] = "هذا الرابط غير صحيح. الصق رابط المنشور الذي رأيت فيه هذه الصفحة.";
+T.en[3] = "Tap \"Go to the post\". Copy the link of the same post where you saw this information (the link to this page): Share, then \"Copy link\". Come back, paste it in the box and tap \"Unlock\"."; T.en[10] = "That link is not right. Paste the link of the post where you saw this page.";
 const $ = id => document.getElementById(id);
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -155,7 +160,8 @@ function render() {
   $('list').replaceChildren(...D.items.map(x => card(x, open)));
 }
 document.addEventListener('click', e => { if (e.target.closest('button,.btn')) click(); });
-document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; set('ib_lang', lang); render(); });
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; set('ib_lang', lang); try { sessionStorage.setItem('ib_in', '1'); } catch {} $('lang').hidden = true; render(); });
+$('globe').onclick = () => $('lang').hidden = false;
 $('mute').onclick = () => { muted = !muted; set('ib_mute', muted ? '1' : '0'); render(); };
 $('follow').onclick = () => $('ask').showModal();
 $('no').onclick = () => $('ask').close();
@@ -246,7 +252,10 @@ document.querySelector('main h1').onclick = () => {
   if (++taps === 10) location.hash = 'admin';
 };
 addEventListener('hashchange', () => location.reload());
-if (location.hash === '#admin') admin(); else render();
+if (location.hash === '#admin') admin(); else {
+  render();
+  try { $('lang').hidden = !!sessionStorage.getItem('ib_in'); } catch { $('lang').hidden = false; }
+}
 </script>
 </body>
 </html>
